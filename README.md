@@ -1,6 +1,6 @@
 # marcfusch.com
 
-Site personnel construit avec [Astro](https://astro.build) et [Bun](https://bun.sh), publié sur GitHub Pages à chaque push sur `main`. Le site généré est du HTML et du CSS statiques, le seul JavaScript sert à agrandir les photos des pages projet (en plus du compteur de visites).
+Site personnel construit avec [Astro](https://astro.build) et [Bun](https://bun.sh), publié sur GitHub Pages à chaque push sur `main`. Le site généré est du HTML et du CSS statiques, le seul JavaScript sert à agrandir les photos des pages projet.
 
 ## Commandes
 

@@ -34,10 +34,9 @@ const Logo = page === '/' ? 'h1' : 'p';
     <meta name="theme-color" content="#0b0d24" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {/* une seule adresse par page (/cv et /cv.html), reprise aussi par GoatCounter */}
+    {/* une seule adresse par page (/cv et /cv.html) */}
     <link rel="canonical" href={new URL(page, Astro.site)} />
     <Font cssVariable="--police" preload />
-    <script is:inline data-goatcounter="https://marcfusch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
     <div class="fond" aria-hidden="true"><i></i><i></i><i></i></div>
