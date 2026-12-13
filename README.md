@@ -58,4 +58,10 @@ Pour une nouvelle section, ajouter une ligne dans `src/sections.ts` et une dans 
 
 ## Mise en ligne
 
-Le workflow `.github/workflows/deploy.yml` construit le site et le publie sur GitHub Pages à chaque push sur `main` (on peut aussi le lancer à la main depuis l'onglet Actions).
+Le workflow `.github/workflows/deploy.yml` contrôle les types (`astro check`), construit le site, valide le HTML généré, puis le publie sur GitHub Pages à chaque push sur `main` (on peut aussi le lancer à la main depuis l'onglet Actions). Si une étape échoue, rien n'est mis en ligne. Sur une pull request, il fait les mêmes vérifications sans publier.
+
+Pour valider le HTML en local après un build :
+
+```sh
+bunx html-validate@11 'dist/**/*.html'
+```

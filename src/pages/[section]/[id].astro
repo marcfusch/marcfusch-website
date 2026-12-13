@@ -23,7 +23,7 @@ const { Content } = await render(entree);
     {date && <p class="date">{date.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>}
     <div class="contenu"><Content /></div>
   </article>
-  <dialog id="zoom"></dialog>
+  <dialog id="zoom" aria-label="Photo agrandie"></dialog>
   <script is:inline>
     // clic ou Entrée sur une image : grand format par dessus la page, un clic n'importe où ou Échap referme
     const zoom = document.getElementById('zoom');
