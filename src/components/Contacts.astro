@@ -1,0 +1,18 @@
+---
+// icônes de Bootstrap Icons (licence MIT)
+import linkedin from '../assets/icones/linkedin.svg?raw';
+import github from '../assets/icones/github.svg?raw';
+import mail from '../assets/icones/envelope.svg?raw';
+
+const liens = [
+  { nom: 'LinkedIn', href: 'https://www.linkedin.com/in/marcfusch/', icone: linkedin },
+  { nom: 'GitHub', href: 'https://github.com/marcfusch', icone: github },
+  { nom: 'contact@marcfusch.com', href: 'mailto:contact@marcfusch.com', icone: mail },
+];
+---
+
+<ul class="contacts">
+  {liens.map((l) => (
+    <li><a href={l.href}><Fragment set:html={l.icone} />{l.nom}</a></li>
+  ))}
+</ul>

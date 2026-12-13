@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { sections } from '../../sections';
+
+export async function getStaticPaths() {
+  const dossiers = Object.keys(sections) as (keyof typeof sections)[];
+  const entrees = (await Promise.all(dossiers.map((d) => getCollection(d)))).flat();
+  // une carte avec un lien n'a pas de page
+  return entrees
+    .filter((e) => !e.data.lien)
+    .map((e) => ({ params: { section: e.collection, id: e.id }, props: { entree: e } }));
+}
+
+const { entree } = Astro.props;
+const { titre, date } = entree.data;
+const { Content } = await render(entree);
+---
+
+<Base titre={titre}>
+  <article class="panneau">
+    <h1>{titre}</h1>
+    {date && <p class="date">{date.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>}
+    <div class="contenu"><Content /></div>
+  </article>
+  <dialog id="zoom"></dialog>
+  <script is:inline>
+    // clic ou Entrée sur une image : grand format par dessus la page, un clic n'importe où ou Échap referme
+    const zoom = document.getElementById('zoom');
+    document.querySelectorAll('.contenu img').forEach((img) => {
+      img.tabIndex = 0;
+      img.onclick = () => {
+        const grande = img.cloneNode();
+        grande.sizes = '100vw';
+        zoom.replaceChildren(grande);
+        zoom.showModal();
+      };
+      img.onkeydown = (e) => e.key === 'Enter' && img.onclick();
+    });
+    zoom.onclick = () => zoom.close();
+  </script>
+</Base>

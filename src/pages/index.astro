@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Carte from '../components/Carte.astro';
+import { sections } from '../sections';
+
+// les plus récents d'abord, les projets sans date à la fin
+const etageres = await Promise.all(
+  Object.entries(sections).map(async ([dossier, titre]) => ({
+    titre,
+    entrees: (await getCollection(dossier as keyof typeof sections)).sort(
+      (a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0),
+    ),
+  })),
+);
+---
+
+<Base>
+  <p class="accroche">Élève ingénieur à Télécom Paris, passionné d'informatique, d'électronique et d'impression 3D.</p>
+  {etageres.map(({ titre, entrees }, s) => (
+    <section>
+      <h2 class="titre-section">{titre}</h2>
+      <div class="panneau etagere">
+        {entrees.map((e, i) => <Carte entree={e} priority={s === 0 && i === 0} />)}
+      </div>
+    </section>
+  ))}
+</Base>

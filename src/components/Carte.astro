@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { sections } from '../sections';
+
+interface Props {
+  entree: CollectionEntry<keyof typeof sections>;
+  // charge l'image tout de suite, pour la première carte visible
+  priority?: boolean;
+}
+
+const { entree, priority } = Astro.props;
+const { titre, date, couverture, lien } = entree.data;
+---
+
+{/* download force le téléchargement des STL, que GitHub Pages sert avec un type de fichier Windows */}
+<a class="carte" href={lien ?? `/${entree.collection}/${entree.id}`} download={lien?.endsWith('.stl') || undefined}>
+  <Image src={couverture} alt="" width={420} height={252} fit="cover" priority={priority} sizes="(min-width: 980px) 312px, (min-width: 680px) 45vw, calc(100vw - 74px)" />
+  <p>
+    {titre}
+    <span>{lien?.endsWith('.stl') ? 'STL' : lien ? '↗' : date?.getUTCFullYear()}</span>
+  </p>
+</a>

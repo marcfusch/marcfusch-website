@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import telecom from '../assets/cv/telecom.png';
+import perrin from '../assets/cv/perrin.jpg';
+import thiers from '../assets/cv/thiers.jpg';
+import lis from '../assets/cv/lis.jpg';
+
+// du plus récent au plus ancien
+const parcours = [
+  {
+    quand: '2024 à 2027',
+    titre: "École d'ingénieur",
+    logo: telecom,
+    texte: 'Cycle ingénieur à <a href="https://www.telecom-paris.fr/">Télécom Paris</a>',
+  },
+  {
+    quand: '2022 à 2024',
+    titre: 'CPGE PCSI / PSI*',
+    logo: perrin,
+    texte: 'Classe préparatoire aux grandes écoles au <a href="https://www.lyc-perrin.ac-aix-marseille.fr/ens_cpge/pcsi.html">lycée Jean Perrin</a> à Marseille',
+  },
+  {
+    quand: '2019 à 2022',
+    titre: 'Baccalauréat',
+    logo: thiers,
+    texte: 'Physique chimie et mathématiques au <a href="https://www.lyc-thiers.ac-aix-marseille.fr/spip/">lycée Thiers</a> à Marseille, en TS2. <strong>Mention bien</strong>',
+  },
+  {
+    quand: 'Mars 2019',
+    titre: 'Stage de 3e',
+    logo: lis,
+    texte: 'Stage au <a href="https://www.lis-lab.fr/">LIS Lab</a> sur le campus de Luminy',
+  },
+];
+---
+
+<Base titre="CV">
+  <h1 class="titre-section">CV</h1>
+  <ol class="panneau parcours">
+    {parcours.map((p) => (
+      <li>
+        <Image src={p.logo} alt="" width={80} height={80} />
+        <div>
+          <span class="quand">{p.quand}</span>
+          <h2>{p.titre}</h2>
+          <p set:html={p.texte} />
+        </div>
+      </li>
+    ))}
+  </ol>
+</Base>

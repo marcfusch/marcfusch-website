@@ -1,0 +1,357 @@
+:root {
+  --nuit: #0b0d24;
+  --texte: #fff;
+  --texte-doux: rgb(255 255 255 / 0.72);
+  --verre: rgb(255 255 255 / 0.07);
+  --verre-fort: rgb(255 255 255 / 0.16);
+  --bord: rgb(255 255 255 / 0.12);
+  --rayon: 20px;
+  --largeur: 1040px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  overflow-x: clip;
+  background: var(--nuit);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  font: 400 1.0625rem/1.6 var(--police);
+  color: var(--texte);
+}
+
+/* Fond : trois halos qui flottent chacun à leur rythme, animés en transform pour ne rien repeindre */
+/* déborde d'une demie hauteur d'écran en haut et en bas, pour que le rebond du navigateur découvre encore le fond */
+.fond {
+  position: fixed;
+  inset: -50vh 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(120vw 90vh at 50% 50vh, #1a1748, var(--nuit) 70%);
+}
+
+.fond i {
+  position: absolute;
+  width: 65vmax;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, var(--couleur), transparent);
+  opacity: 0.45;
+  animation: flotte var(--duree) ease-in-out infinite alternate;
+}
+
+.fond i:nth-child(1) { --couleur: #2f7bff; --duree: 34s; top: calc(50vh - 30vmax); left: -20vmax; }
+.fond i:nth-child(2) { --couleur: #8b3dff; --duree: 46s; top: 60vh; right: -30vmax; animation-delay: -12s; }
+.fond i:nth-child(3) { --couleur: #ff4d9d; --duree: 58s; bottom: calc(50vh - 35vmax); left: 10vw; opacity: 0.3; animation-delay: -30s; }
+
+@keyframes flotte {
+  33% { transform: translate(12vw, 10vh) scale(1.15); }
+  66% { transform: translate(-8vw, 18vh) scale(0.9); }
+  100% { transform: translate(6vw, -6vh) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fond i {
+    animation: none;
+  }
+}
+
+a {
+  color: inherit;
+}
+
+/* En-tête et menu */
+header {
+  padding: 48px 0 24px;
+  text-align: center;
+}
+
+.logo {
+  margin: 0;
+  font-size: clamp(2.75rem, 12vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.logo a {
+  text-decoration: none;
+}
+
+.onglets {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 20px;
+  padding: 4px;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  background: var(--verre);
+}
+
+.onglets a {
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: var(--texte-doux);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.onglets a:hover {
+  background: var(--verre);
+  color: var(--texte);
+}
+
+.onglets a[aria-current="page"] {
+  background: #fff;
+  color: var(--nuit);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--largeur);
+  margin: 0 auto;
+}
+
+footer {
+  padding: 48px 0 32px;
+}
+
+/* Blocs translucides */
+.panneau {
+  margin-bottom: 24px;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  background: var(--verre);
+}
+
+.panneau > :first-child {
+  margin-top: 0;
+}
+
+.panneau > :last-child {
+  margin-bottom: 0;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+.titre-section {
+  margin: 40px 0 16px;
+  font-size: 1.75rem;
+  text-align: center;
+  text-transform: lowercase;
+}
+
+.accroche {
+  max-width: 40rem;
+  margin: 0 auto 8px;
+  color: var(--texte-doux);
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+/* Grille de cartes de l'accueil */
+.etagere {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+
+.carte {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--verre);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.carte:hover,
+.carte:focus-visible {
+  transform: translateY(-4px);
+}
+
+.carte img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  background: #fff;
+}
+
+.carte p {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px;
+  font-weight: 500;
+}
+
+.carte span {
+  color: var(--texte-doux);
+  font-weight: 400;
+}
+
+/* Pages projet */
+.date {
+  margin: 4px 0 24px;
+  color: var(--texte-doux);
+}
+
+.contenu > p:not(:has(img, video)) {
+  max-width: 75ch;
+}
+
+/* Les images d'un même paragraphe se partagent la ligne */
+.contenu p:has(> img, > video) {
+  display: grid;
+  grid-template-columns: repeat(var(--colonnes, 1), 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .contenu p:has(> :nth-child(2)) {
+    --colonnes: 2;
+  }
+
+  /* 3, 5 ou 6 images sur trois colonnes, 4 en carré */
+  .contenu p:has(> :nth-child(3)):not(:has(> :nth-child(4):last-child)) {
+    --colonnes: 3;
+  }
+}
+
+/* largeur fixée pour que la place soit réservée avant le chargement, une image trop haute est réduite sans être rognée */
+.contenu img,
+.contenu video {
+  width: 100%;
+  height: auto;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.contenu img {
+  cursor: zoom-in;
+}
+
+dialog {
+  max-width: 100vw;
+  max-height: 100vh;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+dialog::backdrop {
+  background: rgb(15 12 40 / 0.88);
+}
+
+dialog img {
+  display: block;
+  max-width: 96vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Parcours du CV */
+.parcours {
+  list-style: none;
+}
+
+/* trait qui relie chaque logo au suivant */
+.parcours li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 80px;
+  bottom: 0;
+  left: 39px;
+  width: 2px;
+  background: var(--bord);
+}
+
+.parcours li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 20px;
+  padding-bottom: 32px;
+}
+
+.parcours li:last-child {
+  padding-bottom: 0;
+}
+
+.parcours img {
+  width: 80px;
+  height: 80px;
+  border: 4px solid rgb(255 255 255 / 0.6);
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.parcours h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.parcours p {
+  margin: 0;
+}
+
+.quand {
+  color: var(--texte-doux);
+}
+
+/* Liens de contact */
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  background: var(--verre);
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.contacts a:hover {
+  background: var(--verre-fort);
+}
+
+.contacts svg {
+  width: 1.1em;
+  height: 1.1em;
+}

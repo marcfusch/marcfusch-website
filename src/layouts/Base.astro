@@ -1,0 +1,57 @@
+---
+import { Font } from 'astro:assets';
+import Contacts from '../components/Contacts.astro';
+import '../styles/global.css';
+
+interface Props {
+  titre?: string;
+  description?: string;
+}
+
+const {
+  titre,
+  description = 'Marc Fuschino, élève ingénieur à Télécom Paris. Électronique, impression 3D, architecture et informatique.',
+} = Astro.props;
+
+const onglets = [
+  { href: '/', nom: 'Accueil' },
+  { href: '/cv', nom: 'CV' },
+  { href: '/about', nom: 'À propos' },
+];
+// au build les adresses finissent par .html
+const page = Astro.url.pathname.replace(/(index)?\.html$/, '');
+// le nom sert de titre principal sur l'accueil seulement
+const Logo = page === '/' ? 'h1' : 'p';
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre ? `${titre} · Marc Fuschino` : 'Marc Fuschino'}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0d24" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/* une seule adresse par page (/cv et /cv.html), reprise aussi par GoatCounter */}
+    <link rel="canonical" href={new URL(page, Astro.site)} />
+    <Font cssVariable="--police" preload />
+    <script is:inline data-goatcounter="https://marcfusch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  </head>
+  <body>
+    <div class="fond" aria-hidden="true"><i></i><i></i><i></i></div>
+    <header>
+      <Logo class="logo"><a href="/">marc fuschino</a></Logo>
+      <nav class="onglets">
+        {onglets.map((o) => <a href={o.href} aria-current={o.href === page ? 'page' : undefined}>{o.nom}</a>)}
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <Contacts />
+    </footer>
+  </body>
+</html>
